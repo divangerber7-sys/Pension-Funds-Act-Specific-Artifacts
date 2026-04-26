@@ -1,0 +1,698 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary);}
+.top-bar{background:var(--color-background-primary);border-bottom:2px solid #C4933F;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;}
+.brand{display:flex;align-items:center;gap:10px;}
+.mono{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#C4933F;}
+.bn{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.06em;text-transform:uppercase;}
+.bsub{font-size:11px;color:var(--color-text-tertiary);letter-spacing:0.07em;text-transform:uppercase;}
+.mr{text-align:right;}
+.mn{font-size:12px;font-weight:500;}
+.mt{font-size:10px;color:#C4933F;letter-spacing:0.06em;text-transform:uppercase;}
+.nav{background:var(--color-background-secondary);display:flex;overflow-x:auto;border-bottom:0.5px solid var(--color-border-tertiary);}
+.nt{padding:11px 14px;font-size:11px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nt:hover{color:var(--color-text-secondary);}
+.nt.active{color:var(--color-text-primary);border-bottom-color:#C4933F;}
+.pg{display:none;padding:1.5rem;}
+.pg.active{display:block;}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.pt{font-size:20px;font-weight:500;line-height:1.2;}
+.ps{font-size:12px;color:var(--color-text-secondary);margin-top:3px;}
+.bdg{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+.bs{background:var(--color-background-success);color:var(--color-text-success);}
+.bw{background:var(--color-background-warning);color:var(--color-text-warning);}
+.bd{background:var(--color-background-danger);color:var(--color-text-danger);}
+.bi{background:var(--color-background-info);color:var(--color-text-info);}
+.bn2{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);}
+.bg2{background:#FAF3E0;color:#854F0B;border:0.5px solid rgba(196,147,63,0.3);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ct{font-size:13px;font-weight:500;}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem;}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;position:relative;overflow:hidden;}
+.met::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:5px;}
+.mv{font-size:24px;font-weight:500;line-height:1;font-family:var(--font-mono);}
+.md{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;}
+.md.up{color:var(--color-text-success);}
+.md.dn{color:var(--color-text-danger);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);padding:8px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);}
+.tbl td{font-size:12px;padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--color-background-secondary);}
+.blk{border-left:2px solid #C4933F;padding:9px 12px;margin-bottom:9px;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;}
+.bt2{font-size:12px;font-weight:500;margin-bottom:2px;}
+.bb{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.sec{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;margin-top:14px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,0.3);}
+.sec:first-child{margin-top:0;}
+.fld{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.fld:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);width:160px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.step:last-child{border-bottom:none;}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--color-background-primary);border:1.5px solid #C4933F;color:#854F0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;}
+.sb{flex:1;}
+.st{font-size:12px;font-weight:500;margin-bottom:2px;}
+.sd{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.alrt{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1.25rem;display:flex;gap:10px;align-items:flex-start;}
+.abar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.ac{flex:1;}
+.at{font-size:12px;font-weight:500;margin-bottom:2px;}
+.ad{font-size:11px;line-height:1.5;}
+.aw{background:var(--color-background-warning);}
+.aw .abar{background:var(--color-text-warning);}
+.aw .at,.aw .ad{color:var(--color-text-warning);}
+.ai{background:var(--color-background-info);}
+.ai .abar{background:var(--color-text-info);}
+.ai .at,.ai .ad{color:var(--color-text-info);}
+.as2{background:var(--color-background-success);}
+.as2 .abar{background:var(--color-text-success);}
+.as2 .at,.as2 .ad{color:var(--color-text-success);}
+.pbw{width:100%;background:var(--color-border-tertiary);border-radius:3px;height:5px;overflow:hidden;}
+.pb{height:5px;border-radius:3px;}
+.pbg{background:var(--color-text-success);}
+.pba{background:var(--color-text-warning);}
+.pbr{background:var(--color-text-danger);}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.chk:last-child{border-bottom:none;}
+.ci{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;font-weight:500;margin-top:1px;}
+.cy{background:var(--color-background-success);color:var(--color-text-success);}
+.cn{background:var(--color-background-danger);color:var(--color-text-danger);}
+.cp{background:var(--color-background-warning);color:var(--color-text-warning);}
+.cb2{flex:1;}
+.ctl{font-size:12px;font-weight:500;}
+.cds{font-size:11px;color:var(--color-text-secondary);margin-top:1px;line-height:1.5;}
+.comp-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.comp-row:last-child{border-bottom:none;}
+.comp-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.cd-g{background:var(--color-text-success);}
+.cd-a{background:var(--color-text-warning);}
+.cd-r{background:var(--color-text-danger);}
+.comp-body{flex:1;}
+.comp-title{font-size:12px;font-weight:500;}
+.comp-meta{font-size:11px;color:var(--color-text-secondary);margin-top:1px;line-height:1.4;}
+.timeline{position:relative;padding-left:24px;}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:1px;background:rgba(196,147,63,0.3);}
+.tl-item{position:relative;margin-bottom:1.25rem;}
+.tl-dot{position:absolute;left:-24px;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid #C4933F;background:var(--color-background-primary);}
+.tl-dot.filled{background:#C4933F;}
+.tl-q{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#854F0B;margin-bottom:4px;}
+.tl-title{font-size:13px;font-weight:500;margin-bottom:3px;}
+.tl-body{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Pension Funds Act complete artifact index — all 16 documents including fund rules, investment policy, complaints register, contribution register, unclaimed benefits, expense ratio and trustee governance — Divan Gerber Head of GRC</h2>
+
+<div>
+<div class="top-bar">
+  <div class="brand">
+    <div class="mono">DG</div>
+    <div>
+      <div class="bn">Pension Funds Act — complete artifact index</div>
+      <div class="bsub">PFA 24 of 1956 · 16 artifacts · FSCA supervised · Fund assets R284M · 1,847 members</div>
+    </div>
+  </div>
+  <div class="mr">
+    <div class="mn">Divan Gerber</div>
+    <div class="mt">Head of GRC</div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showPFA('index')">Full index</div>
+  <div class="nt" onclick="showPFA('fund-rules')">Fund rules</div>
+  <div class="nt" onclick="showPFA('ips')">Investment policy</div>
+  <div class="nt" onclick="showPFA('complaints')">Complaints register</div>
+  <div class="nt" onclick="showPFA('contributions')">Contribution register</div>
+  <div class="nt" onclick="showPFA('unclaimed')">Unclaimed benefits</div>
+  <div class="nt" onclick="showPFA('expense')">Expense ratio</div>
+  <div class="nt" onclick="showPFA('minutes')">Board minutes</div>
+  <div class="nt" onclick="showPFA('compliance-cal')">Compliance calendar</div>
+</div>
+
+<!-- FULL INDEX -->
+<div id="pfa-index" class="pg active">
+  <div class="ph">
+    <div>
+      <div class="pt">Pension Funds Act — complete artifact index</div>
+      <div class="ps">Documents PF-01 to PF-16 · All artifacts across the pension fund administration function · Owner: PF Admin / GRC · FY 2025</div>
+    </div>
+    <span class="bdg bg2">16 artifacts</span>
+  </div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Total PF artifacts</div><div class="mv">16</div><div class="md">Fully documented</div></div>
+    <div class="met"><div class="ml">Current / compliant</div><div class="mv">13</div><div class="md up">81% current</div></div>
+    <div class="met"><div class="ml">Minor gaps</div><div class="mv">3</div><div class="md dn">All in remediation</div></div>
+    <div class="met"><div class="ml">Fund compliance score</div><div class="mv">95%</div><div class="md up">Up from 91% Q1</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Master artifact register — Pension Funds Act</span><span class="bdg bn2">All 16 documents</span></div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Ref</th>
+          <th>Artifact</th>
+          <th>Act reference</th>
+          <th>Owner</th>
+          <th>Approval</th>
+          <th>Review cycle</th>
+          <th>Last reviewed</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-01</td><td>Trustee induction manual</td><td>s7A — trustee duties</td><td>PF Admin / GRC</td><td>Trustee Board</td><td>Annual</td><td>Jan 2025</td><td><span class="bdg bs">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-02</td><td>Trustee training register</td><td>s7A — fitness requirements</td><td>PF Admin / GRC</td><td>Trustee Board</td><td>Annual</td><td>Jun 2025</td><td><span class="bdg bs">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-03</td><td>Trustee conflict of interest declarations</td><td>s7C — conflicts</td><td>Co Secretary / GRC</td><td>Trustee Board</td><td>Annual — Mar</td><td>Mar 2025</td><td><span class="bdg bs">All signed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-04</td><td>Actuarial assumption register</td><td>s16 — valuations</td><td>Actuary / Finance</td><td>Trustee Board</td><td>Annual valuation</td><td>Jun 2025</td><td><span class="bdg bs">FY2024 complete</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-05</td><td>Section 37C death benefit register and procedure</td><td>s37C — death benefits</td><td>PF Admin / GRC</td><td>Trustee Board</td><td>Live + annual</td><td>Ongoing</td><td><span class="bdg bw">2 cases open</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-06</td><td>Fund rules document and amendment history</td><td>s12 — registered rules</td><td>Legal / PF Admin</td><td>FSCA registered</td><td>On amendment</td><td>Feb 2023</td><td><span class="bdg bs">FSCA registered</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-07</td><td>Member communication templates</td><td>s13A — benefit statements</td><td>PF Admin</td><td>Trustee Board</td><td>Annual</td><td>Jan 2025</td><td><span class="bdg bw">3 statements outstanding</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-08</td><td>Fund expense ratio monitoring report</td><td>s13A(3) — cost disclosure</td><td>Finance / PF Admin</td><td>Trustee Board</td><td>Annual</td><td>Mar 2025</td><td><span class="bdg bs">FY2024 within limits</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-09</td><td>Investment policy statement (IPS)</td><td>s36(1) / Reg 28</td><td>CIO / Trustee Board</td><td>Trustee Board</td><td>Annual</td><td>Jan 2025</td><td><span class="bdg bs">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-10</td><td>Member complaints register and procedure</td><td>s30A — adjudicator</td><td>PF Admin / GRC</td><td>Trustee Board</td><td>Live + annual</td><td>Ongoing</td><td><span class="bdg bs">Current — 0 open</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-11</td><td>Contribution register and employer schedule</td><td>s13A — contributions</td><td>Finance / PF Admin</td><td>Trustee Board</td><td>Monthly + annual</td><td>Jun 2025</td><td><span class="bdg bs">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-12</td><td>Unclaimed benefits register and FSCA report</td><td>s37C(3) / s37 — unclaimed</td><td>PF Admin / GRC</td><td>Trustee Board</td><td>Annual filing</td><td>Mar 2025</td><td><span class="bdg bs">Filed Mar 2025</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-13</td><td>Trustee board minutes — last 3 years</td><td>s7A — governance records</td><td>Company Secretary</td><td>Trustee Board</td><td>Each meeting</td><td>Jun 2025</td><td><span class="bdg bs">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-14</td><td>Annual financial statements — FSCA submission</td><td>s15(1) — financials</td><td>Finance / Auditors</td><td>Trustee Board + Auditors</td><td>Annual</td><td>Mar 2025</td><td><span class="bdg bs">FY2024 filed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-15</td><td>Pension fund compliance calendar</td><td>All PFA deadlines</td><td>GRC / PF Admin</td><td>GRC Committee</td><td>Annual + live</td><td>Jan 2025</td><td><span class="bdg bs">Active</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">PF-16</td><td>Trustee D&amp;O insurance certificate</td><td>s7C / Board resolution</td><td>CFO / Co Secretary</td><td>Trustee Board</td><td>Annual renewal</td><td>Jan 2025</td><td><span class="bdg bs">Current — expires Dec 2025</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Compliance status by obligation area</span></div>
+      <div class="comp-row"><div class="comp-dot cd-g"></div><div class="comp-body"><div class="comp-title">Annual financial statements — s15(1)</div><div class="comp-meta">Filed 28 March 2025 · FSCA acknowledged · FY2024 audited and signed</div></div><span class="bdg bs">Compliant</span></div>
+      <div class="comp-row"><div class="comp-dot cd-g"></div><div class="comp-body"><div class="comp-title">Actuarial valuation — s16</div><div class="comp-meta">FY2024 valuation complete · Signed by G. Botha FASSA · June 2025 · Surplus R2.1M confirmed</div></div><span class="bdg bs">Compliant</span></div>
+      <div class="comp-row"><div class="comp-dot cd-g"></div><div class="comp-body"><div class="comp-title">Trustee board meetings — minimum 4 per year</div><div class="comp-meta">Q1 and Q2 held · Q3 scheduled Sep 2025 · Q4 scheduled Dec 2025 · All quorate</div></div><span class="bdg bs">Compliant</span></div>
+      <div class="comp-row"><div class="comp-dot cd-g"></div><div class="comp-body"><div class="comp-title">Investment policy — Reg 28 aligned</div><div class="comp-meta">IPS reviewed January 2025 · Trustee Board approved · All limits within compliance bands</div></div><span class="bdg bs">Compliant</span></div>
+      <div class="comp-row"><div class="comp-dot cd-g"></div><div class="comp-body"><div class="comp-title">Unclaimed benefits — FSCA s37C report</div><div class="comp-meta">7 unclaimed benefits reported March 2025 · FSCA acknowledged · Tracing underway for all 7</div></div><span class="bdg bs">Compliant</span></div>
+      <div class="comp-row"><div class="comp-dot cd-a"></div><div class="comp-body"><div class="comp-title">Member benefit statements — s13A</div><div class="comp-meta">3 of 1,847 statements outstanding · Administrative backlog · Remediation target 31 Aug 2025</div></div><span class="bdg bw">Minor gap</span></div>
+      <div class="comp-row"><div class="comp-dot cd-g"></div><div class="comp-body"><div class="comp-title">Contribution submissions — s13A</div><div class="comp-meta">All employer contributions received on time YTD · No arrear contributions · Reconciled monthly</div></div><span class="bdg bs">Compliant</span></div>
+      <div class="comp-row" style="border-bottom:none;"><div class="comp-dot cd-g"></div><div class="comp-body"><div class="comp-title">S37C death benefit allocations</div><div class="comp-meta">2 open cases — both within 12-month allocation deadline · Investigation and Trustee process on track</div></div><span class="bdg bw">In progress</span></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Fund overview — FY 2025 at a glance</span></div>
+      <div class="fld"><div class="fl">Fund name</div><div class="fv">Group Retirement Fund (Pty) Ltd</div></div>
+      <div class="fld"><div class="fl">FSCA registration</div><div class="fv">12/8/XXXXX — registered 2003</div></div>
+      <div class="fld"><div class="fl">Fund type</div><div class="fv">Defined contribution — linked to investment returns</div></div>
+      <div class="fld"><div class="fl">Employer sponsors</div><div class="fv">3 principal employers</div></div>
+      <div class="fld"><div class="fl">Active members</div><div class="fv">1,847</div></div>
+      <div class="fld"><div class="fl">Pensioners in payment</div><div class="fv">312</div></div>
+      <div class="fld"><div class="fl">Deferred members</div><div class="fv">94</div></div>
+      <div class="fld"><div class="fl">Total fund assets</div><div class="fv">R284M (FY2024 year end)</div></div>
+      <div class="fld"><div class="fl">Fund surplus</div><div class="fv">R2.1M — actuary confirmed Jun 2025</div></div>
+      <div class="fld"><div class="fl">Expense ratio</div><div class="fv">0.82% — within 1.0% approved limit</div></div>
+      <div class="fld"><div class="fl">Administrator</div><div class="fv">Pension Fund Admin (Pty) Ltd — Group subsidiary</div></div>
+      <div class="fld"><div class="fl">GRC oversight</div><div class="fv">Divan Gerber — attends all Trustee Board meetings</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FUND RULES -->
+<div id="pfa-fund-rules" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Fund rules document and amendment history</div>
+      <div class="ps">Document PF-06 · Section 12 — Pension Funds Act · FSCA registered · Owner: Legal / PF Admin · Last amended: February 2023</div>
+    </div>
+    <span class="bdg bs">FSCA registered</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Legal status of fund rules</div>
+      <div class="ad">The fund rules are the constitutional document of the pension fund. They govern the rights and obligations of all members, employers, trustees, and beneficiaries. Any amendment to the rules requires Trustee Board approval followed by FSCA registration under section 12 of the Pension Funds Act. Unapproved amendments have no legal force. Divan Gerber reviews all proposed rule amendments for regulatory compliance before they are submitted to the FSCA.</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Current fund rules — key provisions</span></div>
+      <div class="sec">Membership and eligibility</div>
+      <div class="fld"><div class="fl">Eligibility</div><div class="fv">All permanent employees of participating employers who have completed the applicable waiting period (maximum 3 months per rule 4.1).</div></div>
+      <div class="fld"><div class="fl">Waiting period</div><div class="fv">Employees serving a probationary period may be excluded for up to 3 months. Employer elects waiting period per schedule to rules.</div></div>
+      <div class="fld"><div class="fl">Compulsory membership</div><div class="fv">Membership is compulsory for all eligible employees. Opting out is not permitted.</div></div>
+
+      <div class="sec">Contributions</div>
+      <div class="fld"><div class="fl">Member contribution rate</div><div class="fv">7.5% of pensionable salary — deducted from monthly payroll by employer and submitted by the 7th of the following month.</div></div>
+      <div class="fld"><div class="fl">Employer contribution rate</div><div class="fv">12% of pensionable salary — includes risk benefit premium (2.5%) and administration fee (0.5%). Net investment contribution: 9%.</div></div>
+      <div class="fld"><div class="fl">Arrear contributions</div><div class="fv">Late submission attracts interest at prime plus 2%. FSCA must be notified of any contribution arrears exceeding 30 days (s13A).</div></div>
+
+      <div class="sec">Benefits</div>
+      <div class="fld"><div class="fl">Retirement benefit</div><div class="fv">Fund credit at retirement (age 65 normal, age 55 early). Commutation up to one-third as lump sum per Income Tax Act limits. Balance used to purchase annuity.</div></div>
+      <div class="fld"><div class="fl">Death benefit</div><div class="fv">Fund credit plus insured group life benefit (3× annual salary). Allocated by Trustee Board per s37C — nomination form is a guide only, not binding.</div></div>
+      <div class="fld"><div class="fl">Withdrawal benefit</div><div class="fv">Fund credit at date of resignation or retrenchment. Transfer to new employer fund or preservation fund allowed. Cash subject to tax.</div></div>
+      <div class="fld"><div class="fl">Disability benefit</div><div class="fv">Income protection: 75% of salary to age 65. Underwritten by group disability insurer. Waiting period: 3 months after disablement date.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Rule amendment history</span></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot filled"></div>
+          <div class="tl-q">February 2023 — amendment 5</div>
+          <div class="tl-title">Section 37C — nomination form and PFA alignment</div>
+          <div class="tl-body">Updated nomination form wording to align with FSCA guidance on s37C interpretation. Added explicit statement that nomination is a guide only, not binding. FSCA approved 28 February 2023. GRC led the drafting — Divan Gerber.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot filled"></div>
+          <div class="tl-q">August 2021 — amendment 4</div>
+          <div class="tl-title">Contribution rates — employer increase</div>
+          <div class="tl-body">Employer contribution rate increased from 10% to 12% of pensionable salary to improve retirement adequacy. Amendment driven by actuarial funding shortfall identified in FY2020 valuation. FSCA approved September 2021.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot filled"></div>
+          <div class="tl-q">March 2019 — amendment 3</div>
+          <div class="tl-title">Early retirement provisions — age 55 added</div>
+          <div class="tl-body">Added voluntary early retirement at age 55 with no reduction in accumulated fund credit. Aligned to industry practice and Income Tax Act retirement rules.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot filled"></div>
+          <div class="tl-q">June 2016 — amendment 2</div>
+          <div class="tl-title">Disability benefit — income protection added</div>
+          <div class="tl-body">Standalone income protection benefit added to the fund. Group disability policy arranged. Underwritten by major insurer. Waiting period set at 3 months.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-q">Planned — Q4 2025</div>
+          <div class="tl-title">Possible amendment 6 — s37C alignment</div>
+          <div class="tl-body">Monitoring proposed PFA s37C amendment currently before Parliament. If enacted, rule amendment will be required to align allocation timeline. GRC monitoring gazette. Drafting to commence once final amendment text published.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVESTMENT POLICY STATEMENT -->
+<div id="pfa-ips" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Investment policy statement (IPS)</div>
+      <div class="ps">Document PF-09 · Section 36(1) PFA · Regulation 28 aligned · Owner: CIO / Trustee Board · Reviewed January 2025 · Trustee Board approved</div>
+    </div>
+    <span class="bdg bs">Current — Jan 2025</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Investment objectives and risk tolerance</span></div>
+      <div class="blk">
+        <div class="bt2">Primary investment objective</div>
+        <div class="bb">To grow members' fund credits over their working lives at a real return (after inflation) of at least CPI + 4.5% per annum on a rolling 5-year basis, while preserving capital and managing downside risk within the risk tolerance parameters below.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">Risk tolerance statement</div>
+        <div class="bb">The Trustee Board accepts that investment markets are volatile and that short-term negative returns will occur. The fund is designed for long-term wealth accumulation. Maximum acceptable annual loss in any single year: 15%. Maximum consecutive years of negative returns acceptable: 2.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">Environmental, social and governance (ESG)</div>
+        <div class="bb">The fund integrates basic ESG screening into manager selection. Investment managers must demonstrate consideration of ESG factors in their investment process. Full ESG integration policy to be developed by Q1 2026 in alignment with King IV Principle 16 and proposed Regulation 28 ESG amendments.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Regulation 28 — approved asset class limits</span></div>
+      <table class="tbl">
+        <thead><tr><th>Asset class</th><th>Reg 28 limit</th><th>IPS limit (more restrictive)</th><th>Current exposure</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Equity — total</td><td>75%</td><td>72%</td><td style="font-family:var(--font-mono);">68%</td><td><span class="bdg bs">Within</span></td></tr>
+          <tr><td>Equity — SA listed</td><td>75% (sub of above)</td><td>55%</td><td style="font-family:var(--font-mono);">49%</td><td><span class="bdg bs">Within</span></td></tr>
+          <tr><td>Property — total</td><td>25%</td><td>20%</td><td style="font-family:var(--font-mono);">22%</td><td><span class="bdg bs">Within</span></td></tr>
+          <tr><td>Fixed income</td><td>No specific limit</td><td>Min 15%, max 40%</td><td style="font-family:var(--font-mono);">19%</td><td><span class="bdg bs">Within</span></td></tr>
+          <tr><td>Offshore — total</td><td>45%</td><td>35%</td><td style="font-family:var(--font-mono);">28%</td><td><span class="bdg bs">Within</span></td></tr>
+          <tr><td>Hedge funds</td><td>10%</td><td>8%</td><td style="font-family:var(--font-mono);">7.8%</td><td><span class="bdg bs">Within</span></td></tr>
+          <tr><td>Private equity</td><td>10%</td><td>5%</td><td style="font-family:var(--font-mono);">2.1%</td><td><span class="bdg bs">Within</span></td></tr>
+          <tr><td>Single issuer — unlisted</td><td>5%</td><td>5%</td><td style="font-family:var(--font-mono);">4.2%</td><td><span class="bdg bw">Watch — 84% of limit</span></td></tr>
+          <tr><td>Infrastructure</td><td>45% (sub of asset)</td><td>20%</td><td style="font-family:var(--font-mono);">8.4%</td><td><span class="bdg bs">Within</span></td></tr>
+          <tr><td>Cash and money market</td><td>No limit</td><td>Min 3%</td><td style="font-family:var(--font-mono);">3.0%</td><td><span class="bdg bs">At minimum</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Investment manager appointment and monitoring</span></div>
+    <div class="three" style="margin-bottom:0;">
+      <div>
+        <div class="sec">Manager appointment process</div>
+        <div class="fld"><div class="fl">Selection criteria</div><div class="fv">Track record (min 5 years), performance vs benchmark, fees, team stability, risk management, ESG integration, B-BBEE rating.</div></div>
+        <div class="fld"><div class="fl">Approval authority</div><div class="fv">Trustee Board approves all manager appointments. Investment Committee makes recommendation. No single manager above 40% of assets.</div></div>
+        <div class="fld"><div class="fl">Mandate agreement</div><div class="fv">Signed investment management agreement with benchmark, limits, reporting obligations, and fee schedule. GRC reviews agreement before execution.</div></div>
+      </div>
+      <div>
+        <div class="sec">Performance monitoring</div>
+        <div class="fld"><div class="fl">Performance review</div><div class="fv">Quarterly performance report to Trustee Board. Returns vs benchmark. Attribution analysis. Compliance with mandate limits confirmed by compliance officer.</div></div>
+        <div class="fld"><div class="fl">Underperformance trigger</div><div class="fv">Two consecutive quarters below benchmark by more than 1% triggers a formal review meeting with the manager. Three consecutive quarters triggers appointment review.</div></div>
+        <div class="fld"><div class="fl">Fee monitoring</div><div class="fv">All-in fee tracked quarterly. Any fee increase requires Trustee Board approval. Expense ratio (PF-08) includes all manager fees.</div></div>
+      </div>
+      <div>
+        <div class="sec">GRC interface</div>
+        <div class="fld"><div class="fl">Compliance certification</div><div class="fv">Naledi Pieterse certifies Reg 28 compliance to Investment Committee at each monthly meeting. Breaches reported to Divan Gerber within 24 hours.</div></div>
+        <div class="fld"><div class="fl">Manager AML obligations</div><div class="fv">All investment managers are accountable institutions under FICA. Kagiso Dlamini (MLCO) monitors for AML-related investment activity and unusual trading patterns.</div></div>
+        <div class="fld"><div class="fl">Annual IPS review</div><div class="fv">IPS reviewed every January by CIO and Divan Gerber before Trustee Board approval. Actuarial assumptions cross-checked against IPS return targets.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLAINTS REGISTER -->
+<div id="pfa-complaints" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Member complaints register and procedure</div>
+      <div class="ps">Document PF-10 · Section 30A PFA — Pension Funds Adjudicator · Owner: PF Admin / GRC · Zero open complaints · 30-day internal resolution SLA</div>
+    </div>
+    <span class="bdg bs">Current — 0 open complaints</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Section 30A — Pension Funds Adjudicator</div>
+      <div class="ad">Any member, former member, or beneficiary who has a complaint against the fund has the right to refer their complaint to the Pension Funds Adjudicator (PFA) after the fund's internal complaints procedure has been exhausted (or if the fund fails to respond within 30 days). The PFA can make binding determinations, including ordering payment of benefits. Divan Gerber reviews all complaints for compliance implications before they are responded to by PF Admin.</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Internal complaints procedure</span></div>
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">Complaint received — PF Admin</div><div class="sd">Member, former member, dependant, or employer submits complaint in writing to PF Admin. Oral complaints recorded in writing by PF Admin within 2 business days. Reference number assigned. Complainant acknowledged within 5 business days.</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">GRC notification — within 2 business days of receipt</div><div class="sd">All complaints copied to Divan Gerber immediately upon receipt. GRC assesses whether the complaint has broader compliance implications — e.g. systemic administration failures, potential s37C dispute, or regulatory reportable matter.</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">Investigation — PF Admin leads</div><div class="sd">PF Admin investigates the complaint, retrieving all relevant records, member correspondence, and trustee resolutions. For s37C complaints: full dependant investigation file reviewed. Legal Counsel consulted where interpretation of fund rules is at issue.</div></div></div>
+      <div class="step"><div class="sn">4</div><div class="sb"><div class="st">Response — within 30 days of receipt</div><div class="sd">Written response issued to complainant within 30 days. Response must address each point raised, provide the fund's position, and advise the member of their right to refer to the Pension Funds Adjudicator if dissatisfied. Divan Gerber reviews all responses before issue.</div></div></div>
+      <div class="step"><div class="sn">5</div><div class="sb"><div class="st">Adjudicator referral — if unresolved</div><div class="sd">If the complaint is referred to the PFA, Divan Gerber coordinates the fund's response to the adjudicator. Legal Counsel engaged. All PFA correspondence logged in regulatory correspondence register (G-10). Trustee Board informed of any formal PFA referral.</div></div></div>
+      <div class="step"><div class="sn">6</div><div class="sb"><div class="st">Register update and lessons learned</div><div class="sd">Complaint closed in register once resolved. If systemic issue identified, GRC raises a corrective action in the risk register. Complaints trends reviewed by Trustee Board annually. Recurring complaint categories treated as a compliance risk indicator.</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Complaints register — FY 2025</span></div>
+      <div class="as2 alrt" style="margin-bottom:1.25rem;">
+        <div class="abar"></div>
+        <div class="ac">
+          <div class="at">Zero open complaints — FY 2025</div>
+          <div class="ad">No member complaints received or outstanding in FY 2025 to date. The previous year (FY 2024) saw 3 complaints — all resolved within the 30-day internal procedure. None were referred to the Pension Funds Adjudicator.</div>
+        </div>
+      </div>
+      <div class="sec">FY 2024 closed complaints — summary</div>
+      <table class="tbl">
+        <thead><tr><th>Ref</th><th>Date</th><th>Category</th><th>Summary</th><th>Outcome</th><th>Days to resolve</th><th>PFA referral</th></tr></thead>
+        <tbody>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">PC-2024-01</td><td>Feb 2024</td><td><span class="bdg bi" style="font-size:9px;">Withdrawal benefit</span></td><td>Member disputed withdrawal benefit calculation — claimed incorrect fund credit balance</td><td>Fund credit confirmed correct. Detailed statement issued to member.</td><td style="font-family:var(--font-mono);">18 days</td><td><span class="bdg bn2">No</span></td></tr>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">PC-2024-02</td><td>Jul 2024</td><td><span class="bdg bi" style="font-size:9px;">S37C</span></td><td>Dependant disputed s37C allocation — claimed larger share than awarded by trustees</td><td>Trustee Board reviewed and confirmed original allocation. Full deliberation minutes provided.</td><td style="font-family:var(--font-mono);">28 days</td><td><span class="bdg bn2">No</span></td></tr>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">PC-2024-03</td><td>Nov 2024</td><td><span class="bdg bi" style="font-size:9px;">Administration</span></td><td>Member benefit statement contained incorrect pensionable salary figure for FY2023</td><td>Error confirmed and corrected. Revised statement issued. System control added to prevent recurrence.</td><td style="font-family:var(--font-mono);">12 days</td><td><span class="bdg bn2">No</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:10px;padding:10px;background:var(--color-background-success);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-success);">All FY2024 complaints resolved within 30-day internal SLA. No PFA referrals. Average resolution time: 19 days. Systemic lesson from PC-2024-03: additional validation step added to benefit statement generation process — effective Jan 2025.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTRIBUTION REGISTER -->
+<div id="pfa-contributions" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Contribution register and employer schedule</div>
+      <div class="ps">Document PF-11 · Section 13A PFA · Owner: Finance / PF Admin · Monthly reconciliation · Zero arrear contributions YTD · FSCA notification duty for late contributions</div>
+    </div>
+    <span class="bdg bs">Current — no arrears</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Section 13A — contribution obligations</span></div>
+      <div class="blk">
+        <div class="bt2">Employer submission deadline</div>
+        <div class="bb">All employer and member contributions must be submitted to the fund by the 7th day of the month following the payroll deduction month. Late submission is an offence under s13A(1) of the PFA. The employer is personally liable for any late contributions and the resulting loss to members.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">FSCA notification duty</div>
+        <div class="bb">The Principal Officer (Divan Gerber as compliance oversight) must notify the FSCA within 30 days of discovering any contribution arrears. Failure to notify is a separate offence. GRC monitors monthly to ensure no arrears accumulate without notification.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">Interest on late contributions</div>
+        <div class="bb">Late contributions attract interest at the rate of prime plus 2% from the due date. The fund may instruct the employer to make good any investment return lost by members as a result of the late contribution.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">Reconciliation process</div>
+        <div class="bb">Finance reconciles the contribution schedule against payroll each month. PF Admin reconciles fund receipt against expected contributions. Any discrepancy is escalated to the CFO and Divan Gerber within 3 business days of detection.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">FY 2025 contribution register — YTD (Jan to Jun 2025)</span></div>
+      <table class="tbl">
+        <thead><tr><th>Month</th><th>Expected employer</th><th>Expected member</th><th>Received by 7th</th><th>Arrears</th><th>Interest charged</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>January 2025</td><td>R3.54M</td><td>R1.77M</td><td>7 Jan</td><td style="font-family:var(--font-mono);">R0</td><td style="font-family:var(--font-mono);">R0</td><td><span class="bdg bs">On time</span></td></tr>
+          <tr><td>February 2025</td><td>R3.54M</td><td>R1.77M</td><td>7 Feb</td><td style="font-family:var(--font-mono);">R0</td><td style="font-family:var(--font-mono);">R0</td><td><span class="bdg bs">On time</span></td></tr>
+          <tr><td>March 2025</td><td>R3.54M</td><td>R1.77M</td><td>7 Mar</td><td style="font-family:var(--font-mono);">R0</td><td style="font-family:var(--font-mono);">R0</td><td><span class="bdg bs">On time</span></td></tr>
+          <tr><td>April 2025</td><td>R3.54M</td><td>R1.77M</td><td>7 Apr</td><td style="font-family:var(--font-mono);">R0</td><td style="font-family:var(--font-mono);">R0</td><td><span class="bdg bs">On time</span></td></tr>
+          <tr><td>May 2025</td><td>R3.54M</td><td>R1.77M</td><td>7 May</td><td style="font-family:var(--font-mono);">R0</td><td style="font-family:var(--font-mono);">R0</td><td><span class="bdg bs">On time</span></td></tr>
+          <tr><td>June 2025</td><td>R3.54M</td><td>R1.77M</td><td>7 Jun</td><td style="font-family:var(--font-mono);">R0</td><td style="font-family:var(--font-mono);">R0</td><td><span class="bdg bs">On time</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:10px;padding:10px;background:var(--color-background-success);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-success);">Zero arrear contributions in FY 2025. All 3 employer sponsors have maintained a 100% on-time payment record. Total contributions received YTD: R31.86M (R21.24M employer + R10.62M member). No FSCA notifications required.</div>
+    </div>
+  </div>
+</div>
+
+<!-- UNCLAIMED BENEFITS -->
+<div id="pfa-unclaimed" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Unclaimed benefits register and FSCA report</div>
+      <div class="ps">Document PF-12 · Section 37C(3) and s37 PFA · Owner: PF Admin / GRC · Annual FSCA report · 7 unclaimed benefits filed March 2025 · Active tracing underway</div>
+    </div>
+    <span class="bdg bs">Filed March 2025</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Legal framework — unclaimed benefits</div>
+      <div class="ad">A benefit is "unclaimed" when a member, former member, or beneficiary cannot be located or fails to claim their benefit after the fund has taken all reasonable steps to trace them. The Pension Funds Act requires the fund to report all unclaimed benefits to the FSCA annually and to make continuous efforts to trace benefit rightful owners. After 24 months of unsuccessful tracing, the fund may transfer unclaimed benefits to the Unclaimed Benefits Fund administered by the FSCA.</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Tracing procedure — all reasonable steps</span></div>
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">Identification of unclaimed benefit</div><div class="sd">A benefit becomes potentially unclaimed when: (a) a withdrawal or retirement claim is not processed within 3 months of trigger event, (b) death benefit is not claimed within 6 months of notification, or (c) a member cannot be contacted for annual statement purposes. PF Admin flags and logs the case.</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">Internal tracing — 30 days</div><div class="sd">PF Admin attempts contact via: last known address (post and email), last known phone number, employer HR department, emergency contact on member record. All attempts documented with date, method, and outcome.</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">External tracing — 60–90 days</div><div class="sd">If internal tracing unsuccessful: engage a professional tracing agent. HANIS (Home Affairs National Identification System) search for ID verification. South African Revenue Service (SARS) contact where permitted. Social media and public record searches.</div></div></div>
+      <div class="step"><div class="sn">4</div><div class="sb"><div class="st">Annual FSCA report — by 31 March</div><div class="sd">All benefits unclaimed for more than 12 months reported to FSCA by 31 March each year. Report includes: member details, benefit amount, period unclaimed, tracing steps taken, and current status. Divan Gerber signs off before submission.</div></div></step></div>
+      <div class="step"><div class="sn">5</div><div class="sb"><div class="st">Transfer to FSCA Unclaimed Benefits Fund</div><div class="sd">After 24 months of documented unsuccessful tracing, the fund may (and after a further period must) transfer the unclaimed benefit to the FSCA's Unclaimed Benefits Fund. All transfers logged and FSCA confirmation obtained.</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Unclaimed benefits register — FY 2025</span></div>
+      <table class="tbl">
+        <thead><tr><th>Ref</th><th>Benefit type</th><th>Benefit value</th><th>Period unclaimed</th><th>Tracing stage</th><th>FSCA reported</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">UB-001</td><td>Withdrawal</td><td>R48,200</td><td>18 months</td><td>External tracer engaged</td><td><span class="bdg bs">Mar 2025</span></td><td><span class="bdg bw">Tracing</span></td></tr>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">UB-002</td><td>Withdrawal</td><td>R31,500</td><td>14 months</td><td>Internal exhausted — tracer next</td><td><span class="bdg bs">Mar 2025</span></td><td><span class="bdg bw">Tracing</span></td></tr>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">UB-003</td><td>Death benefit</td><td>R182,000</td><td>22 months</td><td>Tracer positive lead — verifying</td><td><span class="bdg bs">Mar 2025</span></td><td><span class="bdg bw">Near resolution</span></td></tr>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">UB-004</td><td>Retirement</td><td>R94,300</td><td>16 months</td><td>External tracer — no lead yet</td><td><span class="bdg bs">Mar 2025</span></td><td><span class="bdg bw">Tracing</span></td></tr>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">UB-005</td><td>Withdrawal</td><td>R22,100</td><td>13 months</td><td>Internal tracing — 2nd attempt</td><td><span class="bdg bs">Mar 2025</span></td><td><span class="bdg bw">Tracing</span></td></tr>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">UB-006</td><td>Withdrawal</td><td>R67,400</td><td>26 months</td><td>All steps exhausted</td><td><span class="bdg bs">Mar 2025</span></td><td><span class="bdg bd">Transfer to FSCA Q3 2025</span></td></tr>
+          <tr><td style="font-family:var(--font-mono);font-size:10px;">UB-007</td><td>Disability claim</td><td>R39,800</td><td>12 months</td><td>Just crossed 12-month threshold</td><td><span class="bdg bs">Mar 2025</span></td><td><span class="bdg bw">Tracing — new</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:10px;padding:10px;background:var(--color-background-warning);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-warning);">UB-006 action required: all reasonable tracing steps exhausted after 26 months. Divan Gerber to arrange transfer to FSCA Unclaimed Benefits Fund by Q3 2025. FSCA transfer notification to be submitted before transfer. Total value to be transferred: R67,400.</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPENSE RATIO -->
+<div id="pfa-expense" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Fund expense ratio monitoring report</div>
+      <div class="ps">Document PF-08 · Section 13A(3) PFA — cost disclosure · Owner: Finance / PF Admin · Annual report · FY2024 TER: 0.82% · Within 1.0% Trustee Board limit</div>
+    </div>
+    <span class="bdg bs">FY2024 within limit</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">FY 2024 expense ratio breakdown</span></div>
+      <table class="tbl">
+        <thead><tr><th>Cost category</th><th>Amount (R000)</th><th>% of fund assets</th><th>FY2023 rate</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>Investment management fees</td><td style="font-family:var(--font-mono);">R1,249</td><td style="font-family:var(--font-mono);">0.44%</td><td>0.46%</td><td style="color:var(--color-text-success);">-0.02%</td></tr>
+          <tr><td>Administration fees (PF Admin)</td><td style="font-family:var(--font-mono);">R568</td><td style="font-family:var(--font-mono);">0.20%</td><td>0.20%</td><td>Unchanged</td></tr>
+          <tr><td>Actuarial fees</td><td style="font-family:var(--font-mono);">R142</td><td style="font-family:var(--font-mono);">0.05%</td><td>0.05%</td><td>Unchanged</td></tr>
+          <tr><td>Audit fees</td><td style="font-family:var(--font-mono);">R85</td><td style="font-family:var(--font-mono);">0.03%</td><td>0.04%</td><td style="color:var(--color-text-success);">-0.01%</td></tr>
+          <tr><td>Legal and consulting fees</td><td style="font-family:var(--font-mono);">R71</td><td style="font-family:var(--font-mono);">0.03%</td><td>0.02%</td><td style="color:var(--color-text-danger);">+0.01%</td></tr>
+          <tr><td>Risk benefit premiums (net)</td><td style="font-family:var(--font-mono);">R199</td><td style="font-family:var(--font-mono);">0.07%</td><td>0.07%</td><td>Unchanged</td></tr>
+          <tr><td style="font-weight:500;">Total expense ratio (TER)</td><td style="font-family:var(--font-mono);font-weight:500;">R2,314</td><td style="font-family:var(--font-mono);font-weight:500;">0.82%</td><td style="font-weight:500;">0.84%</td><td style="color:var(--color-text-success);font-weight:500;">-0.02%</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:10px;padding:10px;background:var(--color-background-success);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-success);">TER of 0.82% is comfortably within the Trustee Board approved limit of 1.0% and below the prior year rate of 0.84%. The reduction is primarily due to investment management fee renegotiation completed in Jan 2024. Trustee Board endorsed the FY2024 expense ratio report at the June 2025 meeting.</div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Expense monitoring — 3-year trend and targets</span></div>
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">FY 2022 TER</span><span style="font-family:var(--font-mono);font-weight:500;">0.91%</span></div>
+        <div class="pbw"><div class="pb pba" style="width:91%;"></div></div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">FY 2023 TER</span><span style="font-family:var(--font-mono);font-weight:500;">0.84%</span></div>
+        <div class="pbw"><div class="pb pba" style="width:84%;"></div></div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">FY 2024 TER (actual)</span><span style="font-family:var(--font-mono);font-weight:500;">0.82%</span></div>
+        <div class="pbw"><div class="pb pbg" style="width:82%;"></div></div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">FY 2025 target</span><span style="font-family:var(--font-mono);font-weight:500;">≤0.80%</span></div>
+        <div class="pbw"><div class="pb" style="width:80%;background:rgba(196,147,63,0.4);"></div></div>
+      </div>
+      <div style="padding:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);">
+        <div style="font-size:11px;font-weight:500;margin-bottom:4px;">Trustee Board approved limit</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Maximum 1.0% of fund assets. Any year where the TER is projected to exceed 0.9% triggers a cost review meeting with Finance, PF Admin, and investment managers. Divan Gerber attends all cost review meetings.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOARD MINUTES -->
+<div id="pfa-minutes" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Trustee board minutes and governance records</div>
+      <div class="ps">Document PF-13 · Section 7A PFA — trustee governance · Owner: Company Secretary · Approved at next meeting · 3-year retention in minute book</div>
+    </div>
+    <span class="bdg bs">Current — Q2 2025 minutes approved</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Minutes management standards</span></div>
+      <div class="blk">
+        <div class="bt2">Preparation and approval</div>
+        <div class="bb">Draft minutes prepared by Company Secretary within 7 business days of each Trustee Board meeting. Circulated to all trustees and Divan Gerber for review. Final minutes approved at the following Trustee Board meeting. Signed by the Chair and Company Secretary on approval.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">Level of detail required</div>
+        <div class="bb">Minutes must record: all matters discussed, all resolutions passed (verbatim where material), the reasoning behind significant decisions (particularly s37C allocations), conflicts declared and trustees recused, attendees and apologies, and all action items with named owners and deadlines. Bare resolutions without reasoning are insufficient for regulatory and adjudicator scrutiny.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">Retention</div>
+        <div class="bb">Approved minutes retained permanently in physical minute book (held by Company Secretary) and electronically in the GRC document management system. Available for FSCA inspection on request. Divan Gerber maintains a GRC-specific copy for compliance monitoring purposes.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">GRC review of minutes</div>
+        <div class="bb">Divan Gerber reviews all draft minutes before approval to confirm that GRC and compliance matters are accurately recorded, all required disclosures have been made, and no compliance issues arising from the meeting have been missed. Any GRC corrections submitted to Company Secretary within 3 business days of receipt of draft.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">FY 2025 meeting schedule and status</span></div>
+      <table class="tbl">
+        <thead><tr><th>Meeting</th><th>Date held</th><th>Quorum</th><th>Key business</th><th>Minutes approved</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Q1 2025 — Trustee Board</td><td>13 Mar 2025</td><td><span class="bdg bs">4/4</span></td><td>IPS review, FY2024 AFS approval, unclaimed benefits, s37C-001 dependant investigation update</td><td>12 Jun 2025</td><td><span class="bdg bs">Approved</span></td></tr>
+          <tr><td>Q2 2025 — Trustee Board</td><td>12 Jun 2025</td><td><span class="bdg bs">4/4</span></td><td>Actuarial valuation FY2024, surplus apportionment proposal, expense ratio, investment performance Q1</td><td>Sep 2025 (next meeting)</td><td><span class="bdg bw">Draft — pending approval</span></td></tr>
+          <tr><td>Q3 2025 — Trustee Board</td><td>Scheduled 11 Sep 2025</td><td>TBC</td><td>s37C-001 allocation decision, investment performance Q2, surplus apportionment resolution, Q3 compliance report</td><td>Dec 2025</td><td><span class="bdg bn2">Planned</span></td></tr>
+          <tr><td>Q4 2025 — Trustee Board</td><td>Scheduled 4 Dec 2025</td><td>TBC</td><td>FY2025 planning, investment manager review, AFS audit appointment, training register update, s37C-002 update</td><td>Mar 2026</td><td><span class="bdg bn2">Planned</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLIANCE CALENDAR -->
+<div id="pfa-compliance-cal" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Pension fund compliance calendar</div>
+      <div class="ps">Document PF-15 · Owner: GRC / PF Admin · All PFA statutory deadlines · Regulatory submission schedule · Annual and ongoing obligations</div>
+    </div>
+    <span class="bdg bs">Active — FY 2025</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">FY 2025 / 2026 compliance calendar — all obligations</span></div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Obligation</th>
+          <th>Act reference</th>
+          <th>Due date</th>
+          <th>Owner</th>
+          <th>Lead time needed</th>
+          <th>FY2025 status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Trustee Board meeting — Q1</td><td>s7A / rules</td><td>Mar 2025</td><td>Co Secretary / GRC</td><td>15 days notice</td><td><span class="bdg bs">Done — 13 Mar</span></td></tr>
+        <tr><td>Annual financial statements — FSCA</td><td>s15(1)</td><td>31 Mar 2025</td><td>Finance / Auditors</td><td>8 weeks</td><td><span class="bdg bs">Filed 28 Mar</span></td></tr>
+        <tr><td>Unclaimed benefits report — FSCA</td><td>s37C(3)</td><td>31 Mar 2025</td><td>PF Admin / GRC</td><td>4 weeks</td><td><span class="bdg bs">Filed 28 Mar</span></td></tr>
+        <tr><td>Trustee COI declarations</td><td>s7C</td><td>31 Mar annually</td><td>Co Secretary / GRC</td><td>2 weeks</td><td><span class="bdg bs">All signed Mar 2025</span></td></tr>
+        <tr><td>Trustee Board meeting — Q2</td><td>s7A / rules</td><td>Jun 2025</td><td>Co Secretary / GRC</td><td>15 days notice</td><td><span class="bdg bs">Done — 12 Jun</span></td></tr>
+        <tr><td>Actuarial valuation report</td><td>s16</td><td>Jun 2025 (post year-end)</td><td>Actuary / Finance</td><td>4 months</td><td><span class="bdg bs">Complete — 10 Jun</span></td></tr>
+        <tr><td>Member benefit statements (3 outstanding)</td><td>s13A</td><td>31 Aug 2025</td><td>PF Admin</td><td>2 weeks per statement</td><td><span class="bdg bw">In progress — 3 outstanding</span></td></tr>
+        <tr><td>Unclaimed benefit transfer — UB-006</td><td>s37</td><td>Q3 2025</td><td>PF Admin / GRC</td><td>2 weeks</td><td><span class="bdg bw">Initiated</span></td></tr>
+        <tr><td>Trustee Board meeting — Q3</td><td>s7A / rules</td><td>Sep 2025</td><td>Co Secretary / GRC</td><td>15 days notice</td><td><span class="bdg bn2">Scheduled 11 Sep</span></td></tr>
+        <tr><td>Surplus apportionment — resolution</td><td>s15B</td><td>Sep 2025 (Q3 Board)</td><td>Trustee Board / Actuary</td><td>Actuarial recommendation needed</td><td><span class="bdg bn2">On agenda — Sep Board</span></td></tr>
+        <tr><td>Trustee annual training completion</td><td>s7A(1)</td><td>Oct 2025</td><td>PF Admin / GRC</td><td>Book by Aug</td><td><span class="bdg bw">On track — L. Molefe CPD pending</span></td></tr>
+        <tr><td>Trustee Board meeting — Q4</td><td>s7A / rules</td><td>Dec 2025</td><td>Co Secretary / GRC</td><td>15 days notice</td><td><span class="bdg bn2">Scheduled 4 Dec</span></td></tr>
+        <tr><td>Trustee D&amp;O insurance renewal</td><td>Board resolution</td><td>Dec 2025</td><td>CFO / Co Secretary</td><td>6 weeks</td><td><span class="bdg bn2">On renewal calendar</span></td></tr>
+        <tr><td>Annual financial statements — FY2025 audit appointment</td><td>s15(1)</td><td>Q4 2025 (appointment)</td><td>Trustee Board / Finance</td><td>Board resolution required</td><td><span class="bdg bn2">On Q4 Board agenda</span></td></tr>
+        <tr><td>Trustee COI declarations — FY2026</td><td>s7C</td><td>31 Mar 2026</td><td>Co Secretary / GRC</td><td>2 weeks</td><td><span class="bdg bn2">Planned Mar 2026</span></td></tr>
+        <tr><td>Annual financial statements FY2025 — FSCA</td><td>s15(1)</td><td>31 Mar 2026</td><td>Finance / Auditors</td><td>8 weeks</td><td><span class="bdg bn2">Planned — audit Q1 2026</span></td></tr>
+        <tr><td>Unclaimed benefits report — FY2025 FSCA</td><td>s37C(3)</td><td>31 Mar 2026</td><td>PF Admin / GRC</td><td>4 weeks</td><td><span class="bdg bn2">Planned Mar 2026</span></td></tr>
+        <tr><td>Actuarial valuation — FY2025</td><td>s16</td><td>Jun 2026</td><td>Actuary / Finance</td><td>4 months</td><td><span class="bdg bn2">Planned Jun 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Ongoing monthly obligations</span></div>
+    <div class="three" style="margin-bottom:0;">
+      <div>
+        <div class="blk">
+          <div class="bt2">Contribution monitoring — monthly</div>
+          <div class="bb">All employer contributions due by 7th of each month. Finance reconciles against payroll. Arrears escalated to GRC immediately. FSCA notified if arrears exceed 30 days.</div>
+        </div>
+      </div>
+      <div>
+        <div class="blk">
+          <div class="bt2">Investment compliance — monthly</div>
+          <div class="bb">Regulation 28 compliance certificate issued by Compliance Officer to Investment Committee at each monthly meeting. Limit breaches reported to Divan Gerber within 24 hours.</div>
+        </div>
+      </div>
+      <div>
+        <div class="blk">
+          <div class="bt2">Member correspondence — as required</div>
+          <div class="bb">All member communications reviewed by GRC for regulatory accuracy before issue. Benefit claims processed within 30 days of all documentation received. Complaints responded to within 30 days.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showPFA(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pfa-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
